@@ -1,0 +1,46 @@
+@model TravelApp.Models.Flight
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-5 col-lg-6">
+            <div class="card border-0 shadow-lg" style="border-radius: 16px;">
+                <div class="p-4 border-bottom bg-danger bg-opacity-10">
+                    <h4 class="mb-0 fw-bold text-danger">Отмена рейса</h4>
+                    <p class="text-secondary small mb-0">Вы собираетесь безвозвратно удалить этот рейс из системы.</p>
+                </div>
+                <div class="card-body p-4 p-lg-5 text-center">
+
+                    <h1 class="fw-bold mb-2">@Model.FlightNumber</h1>
+                    <!-- Бул жерде .Include() иштеп жатат: -->
+                    <h5 class="text-muted mb-4">
+                        @Model.DepartureAirport.City (@Model.DepartureAirport.Code)
+                        <span class="mx-2">✈️</span>
+                        @Model.ArrivalAirport.City (@Model.ArrivalAirport.Code)
+                    </h5>
+
+                    <div class="bg-light rounded-3 p-3 mb-4 text-start">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted small">Время вылета:</span>
+                            <span class="fw-bold">@Model.DepartureTime.ToString("dd.MM.yyyy HH:mm")</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Цена:</span>
+                            <span class="fw-bold text-success">$@Model.Price</span>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold mb-3 rounded-pill">
+                            Подтвердить удаление
+                        </button>
+                        <div>
+                            <a asp-action="Index" class="text-decoration-none small text-muted">Отмена, вернуться</a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

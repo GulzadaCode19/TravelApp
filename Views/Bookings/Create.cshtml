@@ -1,0 +1,70 @@
+@model TravelApp.Models.Booking
+@{
+    ViewData["Title"] = "Оформление билета";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+
+                <!-- Шапка с информацией о выбранном рейсе -->
+                <div class="bg-dark text-white p-4 p-md-5"
+                    style="background: linear-gradient(135deg, #1a1f36, #4a00e0) !important;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="badge bg-white text-dark px-3 py-2 rounded-pill fw-bold">Рейс:
+                            @Model.Flight.FlightNumber</span>
+                        <h3 class="mb-0 text-success fw-bold">$@Model.Flight.Price</h3>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center text-center">
+                        <div class="text-start">
+                            <h1 class="fw-bold mb-0">@Model.Flight.DepartureAirport.Code</h1>
+                            <p class="mb-0 opacity-75">@Model.Flight.DepartureAirport.City</p>
+                        </div>
+                        <div class="px-3 opacity-50">
+                            <h2>✈️</h2>
+                            <small>@Model.Flight.DepartureTime.ToString("dd MMM, HH:mm")</small>
+                        </div>
+                        <div class="text-end">
+                            <h1 class="fw-bold mb-0">@Model.Flight.ArrivalAirport.Code</h1>
+                            <p class="mb-0 opacity-75">@Model.Flight.ArrivalAirport.City</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <h4 class="fw-bold mb-4">Данные пассажира</h4>
+                    <form asp-action="Create" method="post">
+                        <input type="hidden" asp-for="FlightId" />
+
+                        <div class="mb-4">
+                            <label class="form-label text-muted small fw-bold text-uppercase">Полное имя (как в
+                                паспорте)</label>
+                            <input asp-for="PassengerName" class="form-control form-control-lg bg-light border-0 py-3"
+                                placeholder="GULZADA BAKYTOVA" required />
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label text-muted small fw-bold text-uppercase">Email для отправки
+                                билета</label>
+                            <input asp-for="PassengerEmail" type="email"
+                                class="form-control form-control-lg bg-light border-0 py-3"
+                                placeholder="example@email.com" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fw-bold rounded-pill shadow-sm">
+                            Оплатить и забронировать
+                        </button>
+
+                        <div class="text-center mt-3">
+                            <a asp-controller="Home" asp-action="Index"
+                                class="text-decoration-none text-muted small">Отменить покупку</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,110 @@
+@model IEnumerable<TravelApp.Models.Flight>
+@{
+    ViewData["Title"] = "Управление рейсами";
+}
+
+<div class="container py-5">
+    <!-- Шапка админ-панели -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0" style="color: #1a1f36;">✈️ Управление рейсами</h2>
+            <p class="text-muted small">Администрирование полетной базы данных</p>
+        </div>
+        <!-- Кошуу баскычы -->
+        <a asp-action="Create" class="btn btn-dark px-4 py-2 fw-bold shadow-sm"
+            style="background: #1a1f36; border-radius: 8px;">
+            + Добавить рейс
+        </a>
+    </div>
+
+    <!-- Таблица данных (Кооздолгон) -->
+    <div class="card border-0 shadow-sm" style="border-radius: 12px; overflow: hidden;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="bg-light text-muted small text-uppercase" style="letter-spacing: 0.5px;">
+                    <tr>
+                        <th class="py-3 px-4">Рейс</th>
+                        <th class="py-3">Маршрут</th>
+                        <th class="py-3">Время вылета</th>
+                        <th class="py-3">Цена</th>
+                        <th class="py-3 text-end px-4">Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody class="border-top-0">
+                    <!-- Эгер базада рейс жок болсо -->
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                База рейсов пуста. Создайте первый рейс.
+                            </td>
+                        </tr>
+                    }
+
+                    <!-- Рейстерди цикл менен чыгаруу -->
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <!-- Идентификатор (Номер) -->
+                            <td class="px-4">
+                                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold">
+                                    @item.FlightNumber
+                                </span>
+                            </td>
+
+                            <!-- Откуда - Куда (Include иштеп жатат!) -->
+                            <td>
+                                <div class="fw-bold">
+                                    @item.DepartureAirport.Code <span class="text-muted mx-1">→</span>
+                                    @item.ArrivalAirport.Code
+                                </div>
+                                <small class="text-muted">@item.DepartureAirport.City - @item.ArrivalAirport.City</small>
+                            </td>
+
+                            <!-- Время -->
+                            <td>
+                                <div class="fw-semibold">@item.DepartureTime.ToString("dd.MM.yyyy")</div>
+                                <small class="text-muted">@item.DepartureTime.ToString("HH:mm")</small>
+                            </td>
+
+                            <!-- Цена -->
+                            <td>
+                                <div class="fw-bold text-success">$@item.Price</div>
+                            </td>
+
+                            <!-- Кнопки действий (Edit / Delete) -->
+                            <td class="text-end px-4">
+                                <a asp-action="Edit" asp-route-id="@item.Id"
+                                    class="btn btn-sm btn-outline-secondary me-2 rounded-3">
+                                    Редактировать
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id"
+                                    class="btn btn-sm btn-outline-danger rounded-3 delete-btn">
+                                    Удалить
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Баягы биз үйрөнгөн JavaScript коргоосу! -->
+@section Scripts {
+    <script>
+        const deleteButtons = document.querySelectorAll('.delete-btn');
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function (event) {
+                const confirmed = confirm("Вы переходите на страницу удаления. Продолжить?");
+                if (!confirmed) {
+                    event.preventDefault(); // Токтотуу
+                }
+            });
+        });
+    </script>
+}

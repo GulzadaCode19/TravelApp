@@ -1,0 +1,35 @@
+@model TravelApp.Models.Airport
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-5 col-lg-6 col-md-8">
+            <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 12px; background: #ffffff;">
+                <div class="p-4 border-bottom bg-danger bg-opacity-10">
+                    <h4 class="mb-0 fw-bold text-danger" style="letter-spacing: -0.5px;">Удаление аэропорта</h4>
+                    <p class="text-secondary small mb-0">Вы уверены, что хотите удалить эту запись? Действие необратимо.
+                    </p>
+                </div>
+                <div class="card-body p-4 p-lg-5 text-center">
+
+                    <!-- Аэропорттун маалыматын чыгаруу -->
+                    <h1 class="fw-bold mb-2">@Model.Code</h1>
+                    <h5 class="text-muted mb-4">@Model.Name, @Model.City</h5>
+
+                    <form asp-action="Delete" method="post" class="mt-4">
+                        <input type="hidden" asp-for="Id" />
+
+                        <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold mb-3"
+                            style="border-radius: 8px; padding: 12px;">
+                            Да, удалить навсегда
+                        </button>
+
+                        <div class="text-center">
+                            <a asp-action="Index" class="text-decoration-none small text-muted">Отмена, вернуться к
+                                списку</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
